@@ -1,0 +1,28 @@
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  align-items: center;
+}
+
+.plans__footnote {
+  text-align: center;
+  margin-top: var(--space-xl);
+}
+
+.plans__footnote a {
+  font-weight: 600;
+  color: var(--color-signal-dark);
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 860px) {
+  .plans__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plans__grid .plan-card--highlighted {
+    transform: none;
+  }
+}

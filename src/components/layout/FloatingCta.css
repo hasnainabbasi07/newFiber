@@ -1,0 +1,28 @@
+.floating-cta {
+  position: fixed;
+  right: 0;
+  top: 60%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  background: var(--color-ember);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 1.1rem 0.6rem;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  z-index: 50;
+  transition: background 0.2s var(--ease), padding-right 0.2s var(--ease);
+}
+
+.floating-cta:hover {
+  background: var(--color-ember-dark);
+  padding-right: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .floating-cta {
+    display: none;
+  }
+}

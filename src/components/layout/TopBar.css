@@ -1,0 +1,38 @@
+.topbar {
+  background: var(--color-ink);
+  color: var(--color-text-muted-inverse);
+  font-size: 0.8rem;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.topbar__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-signal);
+  font-weight: 600;
+}
+
+.topbar__line--secondary {
+  color: var(--color-text-muted-inverse);
+  font-weight: 400;
+}
+
+.topbar__line--secondary strong {
+  color: var(--color-text-inverse);
+}
+
+@media (max-width: 640px) {
+  .topbar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+}

@@ -1,0 +1,8 @@
+.services__panel-title {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-md);
+}
+
+.services__panel-text + .services__panel-text {
+  margin-top: var(--space-sm);
+}

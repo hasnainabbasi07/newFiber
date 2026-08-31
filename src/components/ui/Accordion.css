@@ -1,0 +1,59 @@
+.accordion {
+  border-top: 1px solid var(--color-border);
+}
+
+.accordion__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: none;
+  border: none;
+  padding: 1.25rem 0.25rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.accordion__icon {
+  flex-shrink: 0;
+  color: var(--color-signal-dark);
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.accordion__panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel > .accordion__answer {
+  overflow: hidden;
+  padding-right: 2rem;
+}
+
+.accordion__panel:not(.is-open) > .accordion__answer {
+  padding-bottom: 0;
+}
+
+.accordion__panel.is-open > .accordion__answer {
+  padding-bottom: 1.25rem;
+}
+
+/* grid-rows trick needs the child to be a grid item that can collapse */
+.accordion__panel {
+  overflow: hidden;
+}
+.accordion__panel > .accordion__answer {
+  min-height: 0;
+}

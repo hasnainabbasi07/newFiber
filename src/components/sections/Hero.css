@@ -1,0 +1,125 @@
+.hero {
+  padding-block: var(--space-2xl) calc(var(--space-2xl) + 1rem);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero__tag {
+  margin-bottom: var(--space-md);
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+  max-width: 16ch;
+}
+
+.hero__subtitle {
+  margin-top: var(--space-md);
+  max-width: 46ch;
+  font-size: 1.05rem;
+  color: var(--color-text-muted-inverse);
+}
+
+.hero__actions {
+  margin-top: var(--space-lg);
+}
+
+.hero__stats {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-inverse);
+}
+
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-signal);
+}
+
+.hero__stat-suffix {
+  font-size: 1rem;
+  margin-left: 2px;
+}
+
+.hero__stat-label {
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__signal {
+  width: min(100%, 380px);
+}
+
+.hero__ring {
+  fill: none;
+  stroke: var(--color-border-inverse);
+  stroke-width: 1;
+}
+
+.hero__ring--2 {
+  stroke-dasharray: 4 6;
+}
+
+.hero__core {
+  fill: var(--color-signal);
+}
+
+.hero__pulse {
+  stroke: var(--color-signal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: hero-pulse-draw 2.6s var(--ease) 0.3s forwards,
+    hero-pulse-glow 2.4s ease-in-out 3s infinite;
+}
+
+@keyframes hero-pulse-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-pulse-glow {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    order: -1;
+  }
+
+  .hero__signal {
+    width: min(100%, 260px);
+  }
+
+  .hero__stats {
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+}

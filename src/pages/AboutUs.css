@@ -1,0 +1,17 @@
+.about-us__block {
+  max-width: 780px;
+}
+
+.about-us__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: 1.02rem;
+}
+
+.about-us__device {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-block: var(--space-xl);
+}

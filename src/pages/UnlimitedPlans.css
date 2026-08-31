@@ -1,0 +1,147 @@
+.about-us__block {
+  max-width: 780px;
+}
+
+.about-us__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: 1.02rem;
+}
+
+/* Key metrics */
+.key-metrics__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  text-align: center;
+}
+
+.key-metrics__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(23, 227, 196, 0.12);
+  color: var(--color-signal-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.key-metrics__label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+@media (max-width: 860px) {
+  .key-metrics__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .key-metrics__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Feature bullets */
+.unlimited-features__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-md);
+}
+
+.unlimited-features__list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--color-text-muted);
+}
+
+.unlimited-features__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-signal);
+}
+
+.unlimited-features__closing {
+  margin-top: var(--space-md);
+  font-weight: 600;
+  color: var(--color-text) !important;
+}
+
+/* Pricing grid (4 plans on this page) */
+.unlimited-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  align-items: center;
+}
+
+@media (max-width: 1080px) {
+  .unlimited-plans__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .unlimited-plans__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .unlimited-plans__grid .plan-card--highlighted {
+    transform: none;
+  }
+}
+
+/* Connection steps */
+.connection-steps__lede {
+  margin-top: var(--space-sm);
+  font-weight: 600;
+  color: var(--color-text) !important;
+}
+
+.connection-steps__list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.connection-steps__list li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.2rem;
+  color: var(--color-text-muted);
+}
+
+.connection-steps__list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.05em;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-signal);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

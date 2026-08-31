@@ -1,0 +1,30 @@
+.page-hero {
+  padding-block: var(--space-xl);
+}
+
+.page-hero__grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.page-hero__title {
+  font-size: var(--fs-h1);
+}
+
+.page-hero__visual {
+  flex-shrink: 0;
+  width: 160px;
+}
+
+.page-hero__visual svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .page-hero__visual {
+    display: none;
+  }
+}

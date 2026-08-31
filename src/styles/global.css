@@ -1,0 +1,370 @@
+/* =========================================================
+   DESIGN TOKENS (RED THEME)
+   Change a value here -> it updates everywhere on the site.
+========================================================= */
+:root {
+  /* Background aur general tokens */
+  --color-ink: #eb1c24; /* Solid vibrant red — hero / footer background, primary brand */
+  --color-ink-soft: #f71049; /* Lighter red for panels/gradients on the red background */
+  --color-paper: #f8fafc; /* Page background */
+  --color-surface: #ffffff; /* Card / surface background */
+
+  /* Contrast + accent, built around the red so buttons and highlights read clearly */
+  --color-signal: #1a1a1a; /* Deep charcoal/black — buttons & the CTA band, main contrast to red */
+  --color-signal-dark: #000000; /* Signal hover state */
+  --color-ember: #ffb020; /* Warm gold accent — speed meter, small highlights on light bg */
+  --color-ember-dark: #e09000; /* Ember hover state */
+
+  --color-text: #101828; /* Main body text on light bg */
+  --color-text-inverse: #ffffff; /* Pure white text on red/navy background */
+  --color-text-muted: #5b6472; /* Secondary text on light bg */
+  --color-text-muted-inverse: #ffe4e6; /* Soft pink-white muted text on red bg */
+  --color-border: #e3e8f0; /* Border on light bg */
+  --color-border-inverse: #9f1239; /* Border on red bg */
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --fs-h1: clamp(2.25rem, 1.7rem + 2.4vw, 3.6rem);
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-w: 1180px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   GLOBAL LAYOUT CLASSES
+========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section--tight {
+  padding-block: var(--space-xl);
+}
+
+.section--dark {
+  background: var(--color-ink);
+  color: var(--color-text-inverse);
+}
+
+.section--paper {
+  background: var(--color-paper);
+}
+
+.section--surface {
+  background: var(--color-surface);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: var(--space-lg);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--color-signal-dark);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-xs);
+}
+
+.section--dark .eyebrow {
+  color: var(--color-text-inverse);
+}
+
+.section-title {
+  font-size: var(--fs-h2);
+}
+
+.section-lede {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+
+.section--dark .section-lede {
+  color: var(--color-text-muted-inverse);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.section--dark .text-muted {
+  color: var(--color-text-muted-inverse);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 860px) {
+  .grid--2,
+  .grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   GLOBAL COMPONENT CLASSES (buttons, badges, cards)
+========================================================= */
+
+/* Buttons — one place to restyle every CTA on the site */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-signal-dark);
+  color: #fff;
+}
+
+.btn--ember {
+  background: var(--color-ember);
+  color: #fff;
+}
+
+.btn--ember:hover {
+  background: var(--color-ember-dark);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--color-border-inverse);
+  color: var(--color-text-inverse);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-ink);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--sm {
+  padding: 0.6rem 1.1rem;
+  font-size: var(--fs-small);
+}
+
+/* Cards */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.card--padded {
+  padding: var(--space-lg);
+}
+
+/* Badges / tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(225, 29, 72, 0.1);
+  color: var(--color-signal);
+}
+
+/* Dividers */
+.hairline {
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.section--dark .hairline {
+  border-top-color: var(--color-border-inverse);
+}
+
+/* Utility */
+.flex {
+  display: flex;
+}
+
+.flex--center {
+  align-items: center;
+}
+
+.flex--between {
+  justify-content: space-between;
+}
+
+.flex--wrap {
+  flex-wrap: wrap;
+}
+
+.gap-sm {
+  gap: var(--space-sm);
+}
+.gap-md {
+  gap: var(--space-md);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

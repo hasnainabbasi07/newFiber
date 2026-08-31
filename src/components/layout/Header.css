@@ -1,0 +1,200 @@
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-ink);
+}
+
+.header__logo-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  box-shadow: 0 0 0 4px rgba(23, 227, 196, 0.18);
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.header__nav-item {
+  position: relative;
+}
+
+.header__nav-item > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.header__caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+
+.header__dropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  min-width: 200px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 40px -24px rgba(11, 18, 32, 0.35);
+  padding: 0.4rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease),
+    visibility 0.18s;
+}
+
+.header__dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* A dropdown item that itself has children (e.g. "Broadband Plans" inside
+   the "Plans" menu) flies its submenu out to the side instead of stacking
+   it below, like a standard nested menu. */
+.header__dropdown .header__dropdown {
+  top: -0.4rem;
+  left: calc(100% + 0.4rem);
+  min-width: 220px;
+}
+
+.header__dropdown .header__nav-item > a {
+  justify-content: space-between;
+}
+
+.header__dropdown .header__caret {
+  transform: rotate(-45deg);
+  margin-top: 0;
+}
+
+.header__dropdown a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.header__dropdown a:hover {
+  background: var(--color-paper);
+  color: var(--color-signal-dark);
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.header__nav-list a:hover {
+  color: var(--color-signal-dark);
+}
+
+.header__menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+}
+
+.header__menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .header__menu-toggle {
+    display: flex;
+  }
+
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-md);
+    gap: var(--space-md);
+    display: none;
+  }
+
+  .header__nav.is-open {
+    display: flex;
+  }
+
+  .header__nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .header__dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding-left: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  /* Nested (2nd level) items get extra indent so the hierarchy stays clear
+     when everything stacks vertically on mobile. */
+  .header__dropdown .header__dropdown {
+    padding-left: 1.5rem;
+  }
+
+  .header__dropdown .header__caret {
+    transform: rotate(45deg);
+  }
+
+  .header__nav-cta {
+    width: 100%;
+  }
+
+  .header__nav-cta .btn {
+    width: 100%;
+  }
+}
