@@ -169,8 +169,12 @@
     gap: var(--space-sm);
   }
 
+  /* Dropdowns are collapsed by default on mobile; JS toggles the
+     `is-open` class on tap, and only that level's own dropdown opens —
+     sibling dropdowns and unrelated levels stay closed. */
   .header__dropdown {
     position: static;
+    display: none;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -178,6 +182,12 @@
     border: none;
     padding-left: 0.75rem;
     margin-top: 0.4rem;
+    width: 100%;
+  }
+
+  .header__dropdown.is-open {
+    display: flex;
+    flex-direction: column;
   }
 
   /* Nested (2nd level) items get extra indent so the hierarchy stays clear
